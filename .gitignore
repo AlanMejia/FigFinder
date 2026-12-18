@@ -24,3 +24,13 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Local experimental photos (third-party commercial images — do not commit/publish)
+data/photos/a-sangue/*.jpg
+data/photos/alicudi/*.jpg
+data/photos/andijan/*.jpg
+data/photos/angelito/*.jpg
+data/photos/bakor/*.jpg
+data/photos/beltrana-mp/*.jpg
+data/photos/black-algiers/*.jpg
+data/photos/bordissot-negra-rimada/*.jpg

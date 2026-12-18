@@ -1,0 +1,9 @@
+exterior_ripe_01.jpg
+  Source: https://profigusa.com/product/bnr/
+  Copyright: Profig Nursery (profigusa.com)
+  Usage: LOCAL EXPERIMENT ONLY — gitignored; do not redistribute or publish without permission from Profig Nursery.
+
+exterior_ripe_02.jpg
+  Source: https://profigusa.com/product/bnr/
+  Copyright: Profig Nursery (profigusa.com)
+  Usage: LOCAL EXPERIMENT ONLY — gitignored; do not redistribute or publish without permission from Profig Nursery.

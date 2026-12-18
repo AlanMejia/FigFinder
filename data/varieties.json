@@ -1,0 +1,743 @@
+{
+  "version": "0.1.0",
+  "updated_at": "2026-12-17",
+  "varieties": [
+    {
+      "id": "black-madeira",
+      "name": "Black Madeira",
+      "aliases": ["Figo Preto", "Madeira Black", "Black Madeira (UCD)"],
+      "origin": "Madeira Island, Portugal",
+      "flavor_group": "berry",
+      "cold_hardiness_zone": "7b-10",
+      "crop_type": "main_only",
+      "traits": {
+        "skin_colors": ["black", "dark_purple"],
+        "pulp_colors": ["dark_red", "strawberry_red"],
+        "has_stripes": false,
+        "neck_length": "short",
+        "ostiole_eye": "small",
+        "fruit_size": "medium",
+        "leaf_lobes": [3, 5],
+        "ripening_season": "late"
+      },
+      "visual_signature": {
+        "skin_hex": "#2A152E",
+        "skin_secondary_hex": "#4B224E",
+        "pulp_hex": "#8B1E2B"
+      },
+      "description": "Benchmark dark berry fig prized for intensely jammy, complex fruit-punch and dark cherry flavor with thick syrupy texture.",
+      "identifying_tips": "Deep purple-black skin that often cracks lightly near the eye when dead ripe; rich crimson pulp; slower-growing tree with variable 3-to-5 lobed leaves and late ripening.",
+      "photos": [],
+      "curation": {
+        "status": "needs_photos",
+        "curated_by": "seed-catalog",
+        "notes": "Add verified exterior_ripe, interior_cut, and leaf photos in data/photos/black-madeira/."
+      }
+    },
+    {
+      "id": "violette-de-bordeaux",
+      "name": "Violette de Bordeaux",
+      "aliases": ["Negronne", "VdB", "Petite Negra", "Bordeaux"],
+      "origin": "Bordeaux, France",
+      "flavor_group": "berry",
+      "cold_hardiness_zone": "7a-10",
+      "crop_type": "breba_and_main",
+      "traits": {
+        "skin_colors": ["black", "dark_purple"],
+        "pulp_colors": ["dark_red", "strawberry_red"],
+        "has_stripes": false,
+        "neck_length": "medium",
+        "ostiole_eye": "small",
+        "fruit_size": "small",
+        "leaf_lobes": [5],
+        "ripening_season": "mid"
+      },
+      "visual_signature": {
+        "skin_hex": "#24132C",
+        "skin_secondary_hex": "#3E1F47",
+        "pulp_hex": "#9C2434"
+      },
+      "description": "Compact, productive tree producing small-to-medium dark purple figs with rich dark berry and wine-like sweetness.",
+      "identifying_tips": "Smaller fruit than Brown Turkey with a distinct slender neck, very dark blue-black skin, deep red pulp, and deeply cut 5-lobed leaves.",
+      "photos": [
+        {
+          "path": "data/photos/violette-de-bordeaux/exterior_ripe_01.jpg",
+          "angle": "exterior_ripe",
+          "source": "Dan Holsinger via Wikimedia Commons (CC BY-SA 4.0)",
+          "verified": true
+        },
+        {
+          "path": "data/photos/violette-de-bordeaux/interior_cut_01.jpg",
+          "angle": "interior_cut",
+          "source": "Dan Holsinger via Wikimedia Commons (CC BY-SA 4.0)",
+          "verified": true
+        }
+      ],
+      "curation": {
+        "status": "verified",
+        "curated_by": "initial-test-set",
+        "notes": "2 Wikimedia Commons CC BY-SA 4.0 photos (Negronne exterior and halved interior)."
+      }
+    },
+    {
+      "id": "chicago-hardy",
+      "name": "Chicago Hardy",
+      "aliases": ["Hardy Chicago", "Mt. Etna Type", "Bensonhurst Purple"],
+      "origin": "Sicily / Chicago, USA",
+      "flavor_group": "berry",
+      "cold_hardiness_zone": "6a-10",
+      "crop_type": "main_only",
+      "traits": {
+        "skin_colors": ["dark_purple", "purple_brown"],
+        "pulp_colors": ["strawberry_red", "pink"],
+        "has_stripes": false,
+        "neck_length": "short",
+        "ostiole_eye": "closed",
+        "fruit_size": "small",
+        "leaf_lobes": [3, 5],
+        "ripening_season": "early"
+      },
+      "visual_signature": {
+        "skin_hex": "#45263B",
+        "skin_secondary_hex": "#633D48",
+        "pulp_hex": "#B83B48"
+      },
+      "description": "One of the most reliable cold-hardy figs; rebounds from winter dieback to fruit heavily in a single season with sweet berry flavor.",
+      "identifying_tips": "Small pear-shaped dark purple-mahogany fruit, tight/closed eye that resists rain splitting, strawberry-red pulp, and early main-crop ripening.",
+      "photos": [],
+      "curation": {
+        "status": "needs_photos",
+        "curated_by": "seed-catalog",
+        "notes": "Classic Mt. Etna group reference."
+      }
+    },
+    {
+      "id": "brown-turkey",
+      "name": "Brown Turkey",
+      "aliases": ["Eastern Brown Turkey", "English Brown Turkey", "Texas Everbearing"],
+      "origin": "Mediterranean / Southern Europe",
+      "flavor_group": "sugar",
+      "cold_hardiness_zone": "7a-10",
+      "crop_type": "breba_and_main",
+      "traits": {
+        "skin_colors": ["brown", "purple_brown"],
+        "pulp_colors": ["amber", "pink"],
+        "has_stripes": false,
+        "neck_length": "medium",
+        "ostiole_eye": "open",
+        "fruit_size": "large",
+        "leaf_lobes": [3, 5],
+        "ripening_season": "mid"
+      },
+      "visual_signature": {
+        "skin_hex": "#6E4335",
+        "skin_secondary_hex": "#8A5B44",
+        "pulp_hex": "#D48872"
+      },
+      "description": "Very common backyard tree producing large mahogany-brown figs with mild brown-sugar sweetness and soft texture.",
+      "identifying_tips": "Noticeably larger and browner than Chicago Hardy, with paler amber-pink pulp and a more open eye; note that California Brown Turkey differs from Eastern Brown Turkey.",
+      "photos": [],
+      "curation": {
+        "status": "needs_photos",
+        "curated_by": "seed-catalog",
+        "notes": "Distinguish Eastern vs California strains in future updates."
+      }
+    },
+    {
+      "id": "celeste",
+      "name": "Celeste",
+      "aliases": ["Malta", "Sugar Fig", "Blue Celeste", "Celestial"],
+      "origin": "Mediterranean / Southern US heirloom",
+      "flavor_group": "sugar",
+      "cold_hardiness_zone": "7a-10",
+      "crop_type": "main_only",
+      "traits": {
+        "skin_colors": ["purple_brown", "brown"],
+        "pulp_colors": ["amber", "pink"],
+        "has_stripes": false,
+        "neck_length": "medium",
+        "ostiole_eye": "closed",
+        "fruit_size": "small",
+        "leaf_lobes": [3, 5],
+        "ripening_season": "early"
+      },
+      "visual_signature": {
+        "skin_hex": "#6A4754",
+        "skin_secondary_hex": "#8B6A5E",
+        "pulp_hex": "#C97D63"
+      },
+      "description": "Beloved Southern 'sugar fig' with small violet-bronze fruit, tight eye that blocks insects and rain, and sweet caramel flavor.",
+      "identifying_tips": "Small teardrop shape with a slender neck, dusty violet-brown skin, closed eye, and rosy-amber pulp.",
+      "photos": [],
+      "curation": {
+        "status": "needs_photos",
+        "curated_by": "seed-catalog",
+        "notes": "Seed entry."
+      }
+    },
+    {
+      "id": "adriatic-jh",
+      "name": "Adriatic JH",
+      "aliases": ["JH Adriatic", "Strawberry Verte", "White Adriatic (Green/Red type)"],
+      "origin": "Mediterranean / US selection",
+      "flavor_group": "adriatic",
+      "cold_hardiness_zone": "7b-10",
+      "crop_type": "main_only",
+      "traits": {
+        "skin_colors": ["green", "amber_gold"],
+        "pulp_colors": ["strawberry_red", "dark_red"],
+        "has_stripes": false,
+        "neck_length": "short",
+        "ostiole_eye": "small",
+        "fruit_size": "medium",
+        "leaf_lobes": [5],
+        "ripening_season": "mid"
+      },
+      "visual_signature": {
+        "skin_hex": "#7D9B45",
+        "skin_secondary_hex": "#A8B55B",
+        "pulp_hex": "#B52B39"
+      },
+      "description": "Classic green-skinned, bright strawberry-red-fleshed Adriatic fig celebrated for tangy-sweet berry jam flavor.",
+      "identifying_tips": "Unmistakable contrast: yellowish-green exterior hiding vibrant red-crimson pulp inside, often with tiny droplets of honey at the eye.",
+      "photos": [],
+      "curation": {
+        "status": "needs_photos",
+        "curated_by": "seed-catalog",
+        "notes": "Seed entry."
+      }
+    },
+    {
+      "id": "smith",
+      "name": "Smith",
+      "aliases": ["Smith Fig", "LSU / Gulf Coast Smith"],
+      "origin": "Louisiana, USA",
+      "flavor_group": "berry",
+      "cold_hardiness_zone": "7b-10",
+      "crop_type": "main_only",
+      "traits": {
+        "skin_colors": ["green", "amber_gold", "purple_brown"],
+        "pulp_colors": ["strawberry_red", "dark_red"],
+        "has_stripes": false,
+        "neck_length": "short",
+        "ostiole_eye": "closed",
+        "fruit_size": "medium",
+        "leaf_lobes": [3, 5],
+        "ripening_season": "mid"
+      },
+      "visual_signature": {
+        "skin_hex": "#756840",
+        "skin_secondary_hex": "#5C423B",
+        "pulp_hex": "#A82433"
+      },
+      "description": "Humidity-tolerant Gulf Coast classic with olive-bronze blushed skin and dense, vibrant strawberry-red jammy interior.",
+      "identifying_tips": "Olive-yellow skin blushed with bronze-purple on the sun side, tight eye that holds up in humid summers, and very rich red pulp.",
+      "photos": [],
+      "curation": {
+        "status": "needs_photos",
+        "curated_by": "seed-catalog",
+        "notes": "Seed entry."
+      }
+    },
+    {
+      "id": "kadota",
+      "name": "Kadota",
+      "aliases": ["Dottato", "White Kadota", "Peter's Honey (similar honey group)"],
+      "origin": "Italy",
+      "flavor_group": "honey",
+      "cold_hardiness_zone": "7b-10",
+      "crop_type": "breba_and_main",
+      "traits": {
+        "skin_colors": ["yellow", "green", "amber_gold"],
+        "pulp_colors": ["amber", "honey_yellow"],
+        "has_stripes": false,
+        "neck_length": "short",
+        "ostiole_eye": "small",
+        "fruit_size": "medium",
+        "leaf_lobes": [3, 5],
+        "ripening_season": "mid"
+      },
+      "visual_signature": {
+        "skin_hex": "#B7BD4E",
+        "skin_secondary_hex": "#D5C656",
+        "pulp_hex": "#E3A84B"
+      },
+      "description": "Thick-skinned yellow-green Italian honey fig prized for canning, drying, and mild golden honey sweetness with very few seeds.",
+      "identifying_tips": "Chartreuse-to-golden yellow skin when ripe with translucent amber-honey interior (not bright red like Adriatic types).",
+      "photos": [],
+      "curation": {
+        "status": "needs_photos",
+        "curated_by": "seed-catalog",
+        "notes": "Seed entry."
+      }
+    },
+    {
+      "id": "white-marseilles",
+      "name": "White Marseilles",
+      "aliases": ["Marseilles", "Blanche", "Lemon Fig"],
+      "origin": "Marseille, France",
+      "flavor_group": "honey",
+      "cold_hardiness_zone": "7a-10",
+      "crop_type": "breba_and_main",
+      "traits": {
+        "skin_colors": ["yellow", "green"],
+        "pulp_colors": ["honey_yellow", "clear_white"],
+        "has_stripes": false,
+        "neck_length": "none",
+        "ostiole_eye": "medium",
+        "fruit_size": "medium",
+        "leaf_lobes": [3, 5],
+        "ripening_season": "early"
+      },
+      "visual_signature": {
+        "skin_hex": "#C9CC58",
+        "skin_secondary_hex": "#97AD4C",
+        "pulp_hex": "#F0D284"
+      },
+      "description": "Historic French honey fig grown by Thomas Jefferson; turns pale lemon-yellow when ripe with delicate honey-melon sweetness.",
+      "identifying_tips": "Squat, rounded shape with almost no neck, pale yellow-green skin, and pale amber-white translucent flesh.",
+      "photos": [],
+      "curation": {
+        "status": "needs_photos",
+        "curated_by": "seed-catalog",
+        "notes": "Seed entry."
+      }
+    },
+    {
+      "id": "desert-king",
+      "name": "Desert King",
+      "aliases": ["King", "White King"],
+      "origin": "California / Pacific Northwest favorite",
+      "flavor_group": "honey",
+      "cold_hardiness_zone": "7a-10",
+      "crop_type": "san_pedro",
+      "traits": {
+        "skin_colors": ["green", "yellow"],
+        "pulp_colors": ["strawberry_red", "pink"],
+        "has_stripes": false,
+        "neck_length": "short",
+        "ostiole_eye": "small",
+        "fruit_size": "large",
+        "leaf_lobes": [3, 5],
+        "ripening_season": "early"
+      },
+      "visual_signature": {
+        "skin_hex": "#85A647",
+        "skin_secondary_hex": "#B4BE57",
+        "pulp_hex": "#D45F66"
+      },
+      "description": "Premier San Pedro fig for cool coastal and Pacific Northwest climates, famous for huge, sweet green-skinned breba figs in early summer.",
+      "identifying_tips": "Large bright green fruit ripening very early (breba crop on last year's wood) with sweet pink-strawberry interior; main crop drops without fig wasp pollination.",
+      "photos": [],
+      "curation": {
+        "status": "needs_photos",
+        "curated_by": "seed-catalog",
+        "notes": "Seed entry."
+      }
+    },
+    {
+      "id": "panache-tiger",
+      "name": "Panache Tiger",
+      "aliases": ["Panache", "Tiger Fig", "Panachee"],
+      "origin": "France",
+      "flavor_group": "berry",
+      "cold_hardiness_zone": "8a-10",
+      "crop_type": "main_only",
+      "traits": {
+        "skin_colors": ["striped", "yellow", "green"],
+        "pulp_colors": ["strawberry_red", "dark_red"],
+        "has_stripes": true,
+        "neck_length": "medium",
+        "ostiole_eye": "small",
+        "fruit_size": "medium",
+        "leaf_lobes": [5],
+        "ripening_season": "late"
+      },
+      "visual_signature": {
+        "skin_hex": "#9BB249",
+        "skin_secondary_hex": "#E3CF4B",
+        "stripe_hex": "#4E7831",
+        "pulp_hex": "#B9323F"
+      },
+      "description": "Striking 'candy-striped' green-and-yellow fig with rich strawberry-jam pulp and raspberry-like acidity.",
+      "identifying_tips": "Bold vertical yellow and green stripes on both unripe and ripe fruit (stripes soften slightly to golden-green at peak ripeness) with bright red pulp.",
+      "photos": [
+        {
+          "path": "data/photos/panache-tiger/exterior_ripe_01.jpg",
+          "angle": "exterior_ripe",
+          "source": "Tortie tude via Wikimedia Commons (CC0 Public Domain)",
+          "verified": true
+        }
+      ],
+      "curation": {
+        "status": "verified",
+        "curated_by": "initial-test-set",
+        "notes": "1 Wikimedia Commons CC0 photo showing striped fruit and 5-lobed foliage."
+      }
+    },
+    {
+      "id": "lsu-tiger",
+      "name": "LSU Tiger",
+      "aliases": ["Tiger (LSU)"],
+      "origin": "Louisiana State University, USA",
+      "flavor_group": "sugar",
+      "cold_hardiness_zone": "7b-10",
+      "crop_type": "main_only",
+      "traits": {
+        "skin_colors": ["striped", "brown", "amber_gold"],
+        "pulp_colors": ["amber", "pink"],
+        "has_stripes": true,
+        "neck_length": "medium",
+        "ostiole_eye": "small",
+        "fruit_size": "large",
+        "leaf_lobes": [5],
+        "ripening_season": "mid"
+      },
+      "visual_signature": {
+        "skin_hex": "#8F6543",
+        "skin_secondary_hex": "#C59E55",
+        "stripe_hex": "#5C3D28",
+        "pulp_hex": "#CC6D5A"
+      },
+      "description": "Large, productive LSU breeding release showing faint bronze-and-gold stripes while ripening, with sweet honey-rose pulp.",
+      "identifying_tips": "Distinct from Panache Tiger: shows darker brown-bronze and gold striping that fades somewhat when fully ripe, and amber-pink pulp rather than deep red.",
+      "photos": [],
+      "curation": {
+        "status": "needs_photos",
+        "curated_by": "seed-catalog",
+        "notes": "Seed entry."
+      }
+    },
+    {
+      "id": "a-sangue",
+      "name": "A Sangue",
+      "aliases": ["A Sangue (ProFig)"],
+      "origin": "Italy",
+      "flavor_group": "berry",
+      "cold_hardiness_zone": "9-10",
+      "crop_type": "smyrna",
+      "traits": {
+        "skin_colors": ["yellow", "amber_gold"],
+        "pulp_colors": ["dark_red", "strawberry_red"],
+        "has_stripes": false,
+        "neck_length": "short",
+        "ostiole_eye": "small",
+        "fruit_size": "medium",
+        "leaf_lobes": [3, 5],
+        "ripening_season": "early"
+      },
+      "visual_signature": {
+        "skin_hex": "#C8B84E",
+        "skin_secondary_hex": "#979948",
+        "pulp_hex": "#7D1A26"
+      },
+      "description": "Vigorous early-ripening Italian Smyrna fig with yellow skin, deep ruby-red pulp, and balanced sweet-acid berry flavor.",
+      "identifying_tips": "Requires fig wasp or hand pollination (Smyrna type); golden-yellow skin contrasting with dark crimson-ruby jammy pulp.",
+      "photos": [
+        {
+          "path": "data/photos/a-sangue/interior_cut_01.jpg",
+          "angle": "interior_cut",
+          "source": "Profig Nursery (local experiment only; copyrighted)",
+          "verified": false
+        }
+      ],
+      "curation": {
+        "status": "draft",
+        "curated_by": "local-experiment",
+        "notes": "Local experiment entry from profigusa.com/product/a-sangue/. Replace image before public release."
+      }
+    },
+    {
+      "id": "andijan",
+      "name": "Andijan",
+      "aliases": ["Andijan (Uzbekistan)"],
+      "origin": "Andijan, Uzbekistan",
+      "flavor_group": "sugar",
+      "cold_hardiness_zone": "8-11",
+      "crop_type": "main_only",
+      "traits": {
+        "skin_colors": ["dark_purple", "purple_brown"],
+        "pulp_colors": ["strawberry_red", "pink"],
+        "has_stripes": false,
+        "neck_length": "long",
+        "ostiole_eye": "closed",
+        "fruit_size": "medium",
+        "leaf_lobes": [3],
+        "ripening_season": "mid"
+      },
+      "visual_signature": {
+        "skin_hex": "#6E2346",
+        "skin_secondary_hex": "#45233E",
+        "pulp_hex": "#BD4342"
+      },
+      "description": "Rare Uzbekistan common fig with an elegant elongated teardrop shape, red-purple skin, and very sweet sugary flavor with light berry notes.",
+      "identifying_tips": "Distinctive elongated pyriform shape tapering into a slender red-blushed neck, 3-lobed leaves, and bright strawberry-amber pulp.",
+      "photos": [
+        {
+          "path": "data/photos/andijan/exterior_ripe_01.jpg",
+          "angle": "exterior_ripe",
+          "source": "Profig Nursery (local experiment only; copyrighted)",
+          "verified": false
+        },
+        {
+          "path": "data/photos/andijan/interior_cut_01.jpg",
+          "angle": "interior_cut",
+          "source": "Profig Nursery (local experiment only; copyrighted)",
+          "verified": false
+        }
+      ],
+      "curation": {
+        "status": "draft",
+        "curated_by": "local-experiment",
+        "notes": "Local experiment entry from profigusa.com/product/andijan/. Replace images before public release."
+      }
+    },
+    {
+      "id": "bordissot-negra-rimada",
+      "name": "Bordissot Negra Rimada",
+      "aliases": ["BNR"],
+      "origin": "Spain (Montserrat Pons collection)",
+      "flavor_group": "berry",
+      "cold_hardiness_zone": "8-10",
+      "crop_type": "main_only",
+      "traits": {
+        "skin_colors": ["striped", "dark_purple", "green"],
+        "pulp_colors": ["dark_red", "strawberry_red"],
+        "has_stripes": true,
+        "neck_length": "short",
+        "ostiole_eye": "small",
+        "fruit_size": "medium",
+        "leaf_lobes": [5],
+        "ripening_season": "late"
+      },
+      "visual_signature": {
+        "skin_hex": "#3C1A36",
+        "skin_secondary_hex": "#C86743",
+        "stripe_hex": "#5E7B3A",
+        "pulp_hex": "#8F1E2E"
+      },
+      "description": "Rare Spanish variegated heirloom preserved by Montserrat Pons, prized for dramatic striped skin and rich jammy berry flavor.",
+      "identifying_tips": "Distinct from Panache Tiger: shows bold alternating dark purple-black and golden-orange/green stripes when ripe, with dense dark berry pulp.",
+      "photos": [
+        {
+          "path": "data/photos/bordissot-negra-rimada/exterior_ripe_01.jpg",
+          "angle": "exterior_ripe",
+          "source": "Profig Nursery (local experiment only; copyrighted)",
+          "verified": false
+        },
+        {
+          "path": "data/photos/bordissot-negra-rimada/exterior_ripe_02.jpg",
+          "angle": "exterior_ripe",
+          "source": "Profig Nursery (local experiment only; copyrighted)",
+          "verified": false
+        }
+      ],
+      "curation": {
+        "status": "draft",
+        "curated_by": "local-experiment",
+        "notes": "Local experiment entry from profigusa.com/product/bnr/. Replace images before public release."
+      }
+    },
+    {
+      "id": "alicudi",
+      "name": "Alicudi",
+      "aliases": ["Alicudi Island"],
+      "origin": "Alicudi Island (Aeolian archipelago), Italy",
+      "flavor_group": "honey",
+      "cold_hardiness_zone": "8-10",
+      "crop_type": "main_only",
+      "traits": {
+        "skin_colors": ["yellow", "green"],
+        "pulp_colors": ["amber", "honey_yellow"],
+        "has_stripes": false,
+        "neck_length": "short",
+        "ostiole_eye": "small",
+        "fruit_size": "medium",
+        "leaf_lobes": [3, 5],
+        "ripening_season": "mid"
+      },
+      "visual_signature": {
+        "skin_hex": "#B7BA43",
+        "skin_secondary_hex": "#8EA341",
+        "pulp_hex": "#D79E53"
+      },
+      "description": "Drought-tolerant Italian island heirloom from Alicudi in the Aeolian archipelago, producing golden-amber figs well suited to hot Mediterranean summers.",
+      "identifying_tips": "Yellow-green skin when ripe with golden-amber honeyed interior; vigorous and resilient in dry, sunny sites.",
+      "photos": [
+        {
+          "path": "data/photos/alicudi/interior_cut_01.jpg",
+          "angle": "interior_cut",
+          "source": "Profig Nursery (local experiment only; copyrighted)",
+          "verified": false
+        }
+      ],
+      "curation": {
+        "status": "draft",
+        "curated_by": "local-experiment",
+        "notes": "Local experiment entry from profigusa.com/product/alicudi/. Replace image before public release."
+      }
+    },
+    {
+      "id": "angelito",
+      "name": "Angelito",
+      "aliases": ["Angelito (N. California)"],
+      "origin": "Northern California, USA",
+      "flavor_group": "berry",
+      "cold_hardiness_zone": "7b-10",
+      "crop_type": "breba_and_main",
+      "traits": {
+        "skin_colors": ["green", "yellow"],
+        "pulp_colors": ["dark_red", "strawberry_red"],
+        "has_stripes": false,
+        "neck_length": "short",
+        "ostiole_eye": "small",
+        "fruit_size": "medium",
+        "leaf_lobes": [3, 5],
+        "ripening_season": "mid"
+      },
+      "visual_signature": {
+        "skin_hex": "#A9BD4F",
+        "skin_secondary_hex": "#7D9B45",
+        "pulp_hex": "#9C1E2E"
+      },
+      "description": "Rare Northern California discovery prized for vigorous growth, reliable breba and main crops, and very deep berry-cherry flavor.",
+      "identifying_tips": "Yellow-green exterior contrasting with intense crimson-berry pulp; mid-season ripening with strong breba quality.",
+      "photos": [
+        {
+          "path": "data/photos/angelito/interior_cut_01.jpg",
+          "angle": "interior_cut",
+          "source": "Profig Nursery (local experiment only; copyrighted)",
+          "verified": false
+        },
+        {
+          "path": "data/photos/angelito/interior_cut_02.jpg",
+          "angle": "interior_cut",
+          "source": "Profig Nursery (local experiment only; copyrighted)",
+          "verified": false
+        }
+      ],
+      "curation": {
+        "status": "draft",
+        "curated_by": "local-experiment",
+        "notes": "Local experiment entry from profigusa.com/product/angelito/. Replace images before public release."
+      }
+    },
+    {
+      "id": "bakor",
+      "name": "Bakor",
+      "aliases": ["Bakor (Figues du Monde)"],
+      "origin": "Morocco, North Africa",
+      "flavor_group": "sugar",
+      "cold_hardiness_zone": "8-10",
+      "crop_type": "breba_and_main",
+      "traits": {
+        "skin_colors": ["dark_purple", "black"],
+        "pulp_colors": ["amber", "honey_yellow", "dark_red"],
+        "has_stripes": false,
+        "neck_length": "short",
+        "ostiole_eye": "closed",
+        "fruit_size": "medium",
+        "leaf_lobes": [5],
+        "ripening_season": "early"
+      },
+      "visual_signature": {
+        "skin_hex": "#351F2B",
+        "skin_secondary_hex": "#54323F",
+        "pulp_hex": "#C98D46"
+      },
+      "description": "Distinguished Moroccan two-crop fig known for large early fruit and rich flavors of honey, dried fruit, and molasses.",
+      "identifying_tips": "Dark purple-black skin with amber-to-reddish syrupy interior, closed rain-resistant eye, and deeply lobed leaves.",
+      "photos": [
+        {
+          "path": "data/photos/bakor/interior_cut_01.jpg",
+          "angle": "interior_cut",
+          "source": "Profig Nursery (local experiment only; copyrighted)",
+          "verified": false
+        }
+      ],
+      "curation": {
+        "status": "draft",
+        "curated_by": "local-experiment",
+        "notes": "Local experiment entry from profigusa.com/product/bakor/. Replace image before public release."
+      }
+    },
+    {
+      "id": "beltrana-mp",
+      "name": "Beltrana MP",
+      "aliases": ["Beltrana"],
+      "origin": "Spain (Montserrat Pons collection)",
+      "flavor_group": "berry",
+      "cold_hardiness_zone": "8-10",
+      "crop_type": "main_only",
+      "traits": {
+        "skin_colors": ["green", "yellow"],
+        "pulp_colors": ["dark_red", "strawberry_red"],
+        "has_stripes": false,
+        "neck_length": "none",
+        "ostiole_eye": "small",
+        "fruit_size": "large",
+        "leaf_lobes": [3, 5],
+        "ripening_season": "mid"
+      },
+      "visual_signature": {
+        "skin_hex": "#C7C958",
+        "skin_secondary_hex": "#7D9E49",
+        "pulp_hex": "#8B1E2E"
+      },
+      "description": "Rare Spanish heirloom preserved by Montserrat Pons, prized for round green-yellow fruit, chewy jammy dark red pulp, and good rain resistance.",
+      "identifying_tips": "Medium-to-large rounded shape with little to no neck, green-yellow exterior, and dense chewy dark red berry flesh.",
+      "photos": [
+        {
+          "path": "data/photos/beltrana-mp/interior_cut_01.jpg",
+          "angle": "interior_cut",
+          "source": "Profig Nursery (local experiment only; copyrighted)",
+          "verified": false
+        }
+      ],
+      "curation": {
+        "status": "draft",
+        "curated_by": "local-experiment",
+        "notes": "Local experiment entry from profigusa.com/product/beltrana-mp/. Replace image before public release."
+      }
+    },
+    {
+      "id": "black-algiers",
+      "name": "Black Algiers",
+      "aliases": ["Noire d'Alger"],
+      "origin": "Algeria, North Africa",
+      "flavor_group": "berry",
+      "cold_hardiness_zone": "7a-10",
+      "crop_type": "main_only",
+      "traits": {
+        "skin_colors": ["dark_purple", "black"],
+        "pulp_colors": ["dark_red", "strawberry_red"],
+        "has_stripes": false,
+        "neck_length": "none",
+        "ostiole_eye": "small",
+        "fruit_size": "medium",
+        "leaf_lobes": [3],
+        "ripening_season": "mid"
+      },
+      "visual_signature": {
+        "skin_hex": "#2E1C36",
+        "skin_secondary_hex": "#4E2B4E",
+        "pulp_hex": "#B5283B"
+      },
+      "description": "Historic Algerian heirloom producing rounded dark purple-black figs with vibrant red seed-rich pulp and sweet, rich flavor.",
+      "identifying_tips": "Rounded fruit shape (less elongated than Andijan), natural skin cracking when ripe, bright red crunchy pulp, and distinctive 3-lobed leaves.",
+      "photos": [
+        {
+          "path": "data/photos/black-algiers/interior_cut_01.jpg",
+          "angle": "interior_cut",
+          "source": "Profig Nursery (local experiment only; copyrighted)",
+          "verified": false
+        }
+      ],
+      "curation": {
+        "status": "draft",
+        "curated_by": "local-experiment",
+        "notes": "Local experiment entry from profigusa.com/product/black-algiers/. Replace image before public release."
+      }
+    }
+  ]
+}

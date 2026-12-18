@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FigFinder — Manual Variety Curation Helper</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #FAF8F5;
+      color: #1C1917;
+      margin: 0;
+      padding: 24px 16px 60px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    h1 {
+      color: #4A1D4E;
+      margin-bottom: 6px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 2px solid #D6CFC7;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    input[type="text"], select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 2px solid #D6CFC7;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .checks label {
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #F2EDE6;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn {
+      background: #4A1D4E;
+      color: #FFF;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 10px;
+      margin-top: 10px;
+    }
+    .btn-green { background: #2D5A3D; }
+    .btn-outline {
+      background: #FFF;
+      color: #1C1917;
+      border: 2px solid #D6CFC7;
+    }
+    pre {
+      background: #1C1917;
+      color: #F5F5F4;
+      padding: 14px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    .warn {
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>FigFinder Manual Curation Helper</h1>
+    <p>
+      Use this offline-friendly form to add manually curated fig varieties and photo credits without risking typos.
+      See <a href="./TAXONOMY_GUIDE.md">TAXONOMY_GUIDE.md</a> for naming and photo rules.
+    </p>
+
+    <div id="catalog-status" class="card">Loading existing catalog...</div>
+
+    <form id="curate-form" class="card">
+      <h2 style="margin-top:0;">1. Identity &amp; Synonyms</h2>
+      <div class="grid">
+        <div>
+          <label for="name">Canonical Variety Name *</label>
+          <input id="name" type="text" required placeholder="e.g. Black Madeira" />
+        </div>
+        <div>
+          <label for="id">Slug ID (auto-generated) *</label>
+          <input id="id" type="text" required placeholder="e.g. black-madeira" />
+        </div>
+        <div>
+          <label for="aliases">Aliases / Synonyms (comma-separated)</label>
+          <input id="aliases" type="text" placeholder="e.g. Figo Preto, Madeira Black" />
+        </div>
+        <div>
+          <label for="origin">Origin</label>
+          <input id="origin" type="text" placeholder="e.g. Madeira Island, Portugal" />
+        </div>
+        <div>
+          <label for="flavor_group">Flavor Group *</label>
+          <select id="flavor_group">
+            <option value="berry">Berry</option>
+            <option value="adriatic">Adriatic</option>
+            <option value="sugar">Sugar</option>
+            <option value="honey">Honey</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="cold_hardiness_zone">Cold Hardiness Zone</label>
+          <input id="cold_hardiness_zone" type="text" value="7b-10" />
+        </div>
+        <div>
+          <label for="crop_type">Crop Type</label>
+          <select id="crop_type">
+            <option value="main_only">Main Crop Only</option>
+            <option value="breba_and_main">Breba &amp; Main Crop</option>
+            <option value="san_pedro">San Pedro (Breba reliable)</option>
+            <option value="smyrna">Smyrna (Needs wasp)</option>
+          </select>
+        </div>
+        <div>
+          <label for="ripening_season">Ripening Season</label>
+          <select id="ripening_season">
+            <option value="early">Early</option>
+            <option value="mid" selected>Mid</option>
+            <option value="late">Late</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="dup-warning" class="warn"></div>
+
+      <h2>2. Visual Traits</h2>
+      <div style="margin-bottom:14px;">
+        <label>Skin Colors (check all that apply) *</label>
+        <div class="checks" id="skin_colors">
+          <label><input type="checkbox" value="black" /> black</label>
+          <label><input type="checkbox" value="dark_purple" /> dark_purple</label>
+          <label><input type="checkbox" value="purple_brown" /> purple_brown</label>
+          <label><input type="checkbox" value="brown" /> brown</label>
+          <label><input type="checkbox" value="amber_gold" /> amber_gold</label>
+          <label><input type="checkbox" value="yellow" /> yellow</label>
+          <label><input type="checkbox" value="green" /> green</label>
+          <label><input type="checkbox" value="striped" /> striped</label>
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <label>Pulp / Interior Colors (check all that apply) *</label>
+        <div class="checks" id="pulp_colors">
+          <label><input type="checkbox" value="dark_red" /> dark_red</label>
+          <label><input type="checkbox" value="strawberry_red" /> strawberry_red</label>
+          <label><input type="checkbox" value="pink" /> pink</label>
+          <label><input type="checkbox" value="amber" /> amber</label>
+          <label><input type="checkbox" value="honey_yellow" /> honey_yellow</label>
+          <label><input type="checkbox" value="clear_white" /> clear_white</label>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label for="ostiole_eye">Ostiole (Eye) *</label>
+          <select id="ostiole_eye">
+            <option value="closed">closed</option>
+            <option value="small" selected>small</option>
+            <option value="medium">medium</option>
+            <option value="open">open</option>
+          </select>
+        </div>
+        <div>
+          <label for="fruit_size">Fruit Size *</label>
+          <select id="fruit_size">
+            <option value="small">small</option>
+            <option value="medium" selected>medium</option>
+            <option value="large">large</option>
+          </select>
+        </div>
+        <div>
+          <label for="neck_length">Neck Length</label>
+          <select id="neck_length">
+            <option value="none">none</option>
+            <option value="short" selected>short</option>
+            <option value="medium">medium</option>
+            <option value="long">long</option>
+          </select>
+        </div>
+        <div>
+          <label>Leaf Lobes</label>
+          <div class="checks" id="leaf_lobes">
+            <label><input type="checkbox" value="1" /> 1</label>
+            <label><input type="checkbox" value="3" checked /> 3</label>
+            <label><input type="checkbox" value="5" checked /> 5</label>
+            <label><input type="checkbox" value="7" /> 7</label>
+          </div>
+        </div>
+        <div>
+          <label for="skin_hex">Primary Skin Color Hex</label>
+          <input id="skin_hex" type="color" value="#3B1D40" style="height:44px; width:100%;" />
+        </div>
+        <div>
+          <label for="pulp_hex">Primary Pulp Color Hex</label>
+          <input id="pulp_hex" type="color" value="#9C2434" style="height:44px; width:100%;" />
+        </div>
+      </div>
+
+      <h2>3. Curated Photo &amp; Notes</h2>
+      <div class="grid">
+        <div>
+          <label for="photo_path">Photo File Path (relative to repo root)</label>
+          <input id="photo_path" type="text" placeholder="data/photos/black-madeira/exterior_ripe_01.jpg" />
+        </div>
+        <div>
+          <label for="photo_angle">Photo Angle</label>
+          <select id="photo_angle">
+            <option value="exterior_ripe">exterior_ripe</option>
+            <option value="interior_cut">interior_cut</option>
+            <option value="leaf">leaf</option>
+            <option value="breba">breba</option>
+            <option value="tree">tree</option>
+          </select>
+        </div>
+        <div>
+          <label for="photo_source">Photo Source / Grower Credit</label>
+          <input id="photo_source" type="text" placeholder="e.g. Verified photo by Grower Name (with permission)" />
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <label for="description">Plain-English Description *</label>
+        <textarea id="description" rows="2" required placeholder="Flavor profile, tree vigor, and standout characteristics..."></textarea>
+      </div>
+      <div style="margin-top:14px;">
+        <label for="identifying_tips">How to Tell Apart from Lookalikes</label>
+        <textarea id="identifying_tips" rows="2" placeholder="Key clues: eye tightness, neck shape, leaf shape, harvest timing..."></textarea>
+      </div>
+
+      <button class="btn" type="submit">Generate JSON Entry</button>
+      <button id="btn-copy" class="btn btn-outline" type="button">Copy Entry JSON</button>
+      <button id="btn-download" class="btn btn-green" type="button">Download Updated varieties.json</button>
+    </form>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Generated Entry Preview</h2>
+      <pre id="json-output">{}</pre>
+    </div>
+  </div>
+
+  <script>
+    let existingCatalog = { version: '0.1.0', updated_at: new Date().toISOString().slice(0, 10), varieties: [] };
+    let lastEntry = null;
+
+    function slugify(str) {
+      return str.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+
+    function getCheckedValues(containerId, asNumber = false) {
+      return Array.from(document.querySelectorAll(`#${containerId} input:checked`))
+        .map((el) => (asNumber ? Number(el.value) : el.value));
+    }
+
+    function checkDuplicates(name, id) {
+      const warn = document.getElementById('dup-warning');
+      const qName = name.trim().toLowerCase();
+      const match = (existingCatalog.varieties || []).find((v) =>
+        v.id === id ||
+        v.name.toLowerCase() === qName ||
+        (v.aliases || []).some((a) => a.toLowerCase() === qName)
+      );
+      if (match) {
+        warn.style.display = 'block';
+        warn.textContent = `Heads up: "${match.name}" (${match.id}) already exists or lists this name as an alias. Double-check before creating a duplicate.`;
+      } else {
+        warn.style.display = 'none';
+      }
+    }
+
+    document.getElementById('name').addEventListener('input', (e) => {
+      const idInput = document.getElementById('id');
+      idInput.value = slugify(e.target.value);
+      checkDuplicates(e.target.value, idInput.value);
+      const photoInput = document.getElementById('photo_path');
+      if (!photoInput.value || photoInput.dataset.auto === 'true') {
+        photoInput.value = idInput.value ? `data/photos/${idInput.value}/exterior_ripe_01.jpg` : '';
+        photoInput.dataset.auto = 'true';
+      }
+    });
+
+    document.getElementById('photo_path').addEventListener('input', (e) => {
+      e.target.dataset.auto = 'false';
+    });
+
+    function buildEntry() {
+      const skinColors = getCheckedValues('skin_colors');
+      const pulpColors = getCheckedValues('pulp_colors');
+      if (!skinColors.length || !pulpColors.length) {
+        alert('Please check at least one Skin Color and one Pulp Color.');
+        return null;
+      }
+
+      const photoPath = document.getElementById('photo_path').value.trim();
+      const photoSource = document.getElementById('photo_source').value.trim();
+      const photos = photoPath ? [{
+        path: photoPath,
+        angle: document.getElementById('photo_angle').value,
+        source: photoSource || 'Manual curation',
+        verified: Boolean(photoSource)
+      }] : [];
+
+      return {
+        id: document.getElementById('id').value.trim(),
+        name: document.getElementById('name').value.trim(),
+        aliases: document.getElementById('aliases').value
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean),
+        origin: document.getElementById('origin').value.trim() || 'Unknown',
+        flavor_group: document.getElementById('flavor_group').value,
+        cold_hardiness_zone: document.getElementById('cold_hardiness_zone').value.trim() || '7b-10',
+        crop_type: document.getElementById('crop_type').value,
+        traits: {
+          skin_colors: skinColors,
+          pulp_colors: pulpColors,
+          has_stripes: skinColors.includes('striped'),
+          neck_length: document.getElementById('neck_length').value,
+          ostiole_eye: document.getElementById('ostiole_eye').value,
+          fruit_size: document.getElementById('fruit_size').value,
+          leaf_lobes: getCheckedValues('leaf_lobes', true),
+          ripening_season: document.getElementById('ripening_season').value
+        },
+        visual_signature: {
+          skin_hex: document.getElementById('skin_hex').value,
+          pulp_hex: document.getElementById('pulp_hex').value
+        },
+        description: document.getElementById('description').value.trim(),
+        identifying_tips: document.getElementById('identifying_tips').value.trim(),
+        photos,
+        curation: {
+          status: photos.length ? 'verified' : 'needs_photos',
+          curated_by: 'manual-curator',
+          notes: ''
+        }
+      };
+    }
+
+    document.getElementById('curate-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      lastEntry = buildEntry();
+      if (lastEntry) {
+        document.getElementById('json-output').textContent = JSON.stringify(lastEntry, null, 2);
+      }
+    });
+
+    document.getElementById('btn-copy').addEventListener('click', async () => {
+      if (!lastEntry) lastEntry = buildEntry();
+      if (!lastEntry) return;
+      await navigator.clipboard.writeText(JSON.stringify(lastEntry, null, 2));
+      alert('Copied JSON entry to clipboard!');
+    });
+
+    document.getElementById('btn-download').addEventListener('click', () => {
+      if (!lastEntry) lastEntry = buildEntry();
+      if (!lastEntry) return;
+      const merged = structuredClone(existingCatalog);
+      merged.updated_at = new Date().toISOString().slice(0, 10);
+      const idx = merged.varieties.findIndex((v) => v.id === lastEntry.id);
+      if (idx >= 0) merged.varieties[idx] = lastEntry;
+      else merged.varieties.push(lastEntry);
+
+      const blob = new Blob([JSON.stringify(merged, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'varieties.json';
+      a.click();
+    });
+
+    fetch('../data/varieties.json')
+      .then((r) => r.json())
+      .then((data) => {
+        existingCatalog = data;
+        document.getElementById('catalog-status').textContent =
+          `Loaded existing catalog: ${(data.varieties || []).length} varieties currently in data/varieties.json.`;
+      })
+      .catch(() => {
+        document.getElementById('catalog-status').textContent =
+          'Running standalone (could not fetch ../data/varieties.json — serve via serve.ps1 to enable duplicate checks & catalog merge).';
+      });
+  </script>
+</body>
+</html>

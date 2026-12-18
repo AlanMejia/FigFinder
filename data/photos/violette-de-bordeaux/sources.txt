@@ -1,0 +1,11 @@
+exterior_ripe_01.jpg
+  Source: https://commons.wikimedia.org/wiki/File:Feige_Negronne_Herbstfeige_02.jpg
+  Author: Dan Holsinger
+  License: CC BY-SA 4.0
+  Notes: Ripe main-crop fruit of Ficus carica 'Negronne' (Violette de Bordeaux) on the branch.
+
+interior_cut_01.jpg
+  Source: https://commons.wikimedia.org/wiki/File:Feige_Negronne_Herbstfeige_01.jpg
+  Author: Dan Holsinger
+  License: CC BY-SA 4.0
+  Notes: Harvested fruit including a freshly halved cross-section showing deep red pulp.

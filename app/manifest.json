@@ -1,0 +1,9 @@
+{
+  "name": "FigFinder — On-Device Fig Identifier",
+  "short_name": "FigFinder",
+  "description": "Identify fig varieties from photos and traits directly on your device.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#4A1D4E"
+}

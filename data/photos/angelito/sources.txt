@@ -1,0 +1,5 @@
+interior_cut_01.jpg
+interior_cut_02.jpg
+  Source: https://profigusa.com/product/angelito/
+  Copyright: Profig Nursery (profigusa.com)
+  Usage: LOCAL EXPERIMENT ONLY — gitignored; do not redistribute or publish without permission from Profig Nursery.

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://figfinder.local/schema/variety.schema.json",
+  "title": "FigVarietyCatalog",
+  "description": "Schema for curated Ficus carica varieties and their standardized visual/horticultural traits.",
+  "type": "object",
+  "required": ["version", "updated_at", "varieties"],
+  "properties": {
+    "version": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "varieties": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Variety" }
+    }
+  },
+  "$defs": {
+    "SkinColor": {
+      "type": "string",
+      "enum": ["black", "dark_purple", "purple_brown", "brown", "amber_gold", "yellow", "green", "striped"]
+    },
+    "PulpColor": {
+      "type": "string",
+      "enum": ["dark_red", "strawberry_red", "pink", "amber", "honey_yellow", "clear_white"]
+    },
+    "PhotoEntry": {
+      "type": "object",
+      "required": ["path", "angle", "verified"],
+      "properties": {
+        "path": { "type": "string", "description": "Relative path under data/photos/<id>/ or CDN URL" },
+        "angle": {
+          "type": "string",
+          "enum": ["exterior_ripe", "interior_cut", "leaf", "breba", "tree"]
+        },
+        "source": { "type": "string", "description": "Grower credit, forum thread, or permission note" },
+        "verified": { "type": "boolean" }
+      }
+    },
+    "Variety": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "aliases",
+        "flavor_group",
+        "traits",
+        "visual_signature",
+        "description"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "aliases": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "origin": { "type": "string" },
+        "flavor_group": {
+          "type": "string",
+          "enum": ["berry", "adriatic", "sugar", "honey", "other"]
+        },
+        "cold_hardiness_zone": { "type": "string", "description": "e.g. '7b-10' or '6b-10 (protected)'" },
+        "crop_type": {
+          "type": "string",
+          "enum": ["main_only", "breba_and_main", "san_pedro", "smyrna"]
+        },
+        "traits": {
+          "type": "object",
+          "required": ["skin_colors", "pulp_colors", "has_stripes", "ostiole_eye", "fruit_size"],
+          "properties": {
+            "skin_colors": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/SkinColor" }
+            },
+            "pulp_colors": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/PulpColor" }
+            },
+            "has_stripes": { "type": "boolean" },
+            "neck_length": {
+              "type": "string",
+              "enum": ["none", "short", "medium", "long"]
+            },
+            "ostiole_eye": {
+              "type": "string",
+              "enum": ["closed", "small", "medium", "open"]
+            },
+            "fruit_size": {
+              "type": "string",
+              "enum": ["small", "medium", "large"]
+            },
+            "leaf_lobes": {
+              "type": "array",
+              "items": { "type": "integer", "enum": [1, 3, 5, 7] }
+            },
+            "ripening_season": {
+              "type": "string",
+              "enum": ["early", "mid", "late"]
+            }
+          }
+        },
+        "visual_signature": {
+          "type": "object",
+          "description": "Reference RGB swatches used for local visual illustration & zero-download color fallback.",
+          "required": ["skin_hex", "pulp_hex"],
+          "properties": {
+            "skin_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "skin_secondary_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "pulp_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "stripe_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+          }
+        },
+        "description": { "type": "string" },
+        "identifying_tips": { "type": "string" },
+        "photos": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PhotoEntry" }
+        },
+        "curation": {
+          "type": "object",
+          "properties": {
+            "status": { "type": "string", "enum": ["draft", "needs_photos", "verified"] },
+            "curated_by": { "type": "string" },
+            "notes": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

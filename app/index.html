@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FigFinder — On-Device Fig Variety Identifier</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>FigFinder</h1>
+        <p>Identify fig tree varieties right on your phone, tablet, or computer.</p>
+      </div>
+      <span class="privacy-badge">Runs 100% on your device · $0 server AI</span>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="Main views">
+    <button id="tab-identify" class="nav-tab active" type="button">Identify a Fig</button>
+    <button id="tab-browse" class="nav-tab" type="button">Browse All Varieties</button>
+  </nav>
+
+  <main class="container">
+    <section id="view-identify">
+      <div class="ai-status-bar">
+        <div>
+          <strong>AI Mode:</strong>
+          <span id="neural-status-text">Instant on-device color &amp; trait matcher active (works offline).</span>
+        </div>
+        <button id="btn-load-neural" class="btn btn-outline" type="button" style="min-height:44px; padding:8px 14px; font-size:0.95rem;">
+          Load Neural Model (Beta)
+        </button>
+      </div>
+
+      <!-- STEP 1 -->
+      <section class="panel" aria-labelledby="step1-title">
+        <h2 id="step1-title" class="step-heading">
+          <span class="step-num">1</span> Add a Photo of Your Fig
+        </h2>
+        <p class="helper-text">
+          For the best match, use a clear daylight photo of a ripe whole fig or a freshly halved fig showing the inside color.
+        </p>
+
+        <input id="camera-input" type="file" accept="image/*" capture="environment" class="hidden" />
+        <input id="gallery-input" type="file" accept="image/*" class="hidden" />
+
+        <div class="upload-actions">
+          <button id="btn-camera" class="btn btn-primary" type="button">
+            Take a Photo Now
+          </button>
+          <button id="btn-gallery" class="btn btn-secondary" type="button">
+            Choose Photo from Device
+          </button>
+        </div>
+
+        <div class="sample-bar">
+          <span><strong>No fig handy? Try a test image:</strong></span>
+          <button class="sample-btn" data-sample="dark-berry" type="button">Dark Purple Fig</button>
+          <button class="sample-btn" data-sample="green-red" type="button">Green Skin / Red Inside</button>
+          <button class="sample-btn" data-sample="striped" type="button">Striped Tiger Fig</button>
+        </div>
+
+        <div id="preview-box" class="preview-box hidden">
+          <img id="preview-img" alt="Uploaded fig preview" />
+          <div class="analysis-summary">
+            <p id="analysis-text" style="margin:0 0 8px; font-weight:700;"></p>
+            <div class="swatch-row">
+              <span>Detected outer tone:</span>
+              <span id="swatch-outer" class="swatch"></span>
+              <span style="margin-left:8px;">Center tone:</span>
+              <span id="swatch-center" class="swatch"></span>
+            </div>
+            <button id="btn-clear-photo" class="btn btn-outline" type="button" style="min-height:44px; margin-top:8px;">
+              Remove Photo
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="panel" aria-labelledby="step2-title">
+        <h2 id="step2-title" class="step-heading">
+          <span class="step-num">2</span> Quick Helper Questions (Optional)
+        </h2>
+        <p class="helper-text">
+          Tap whatever you can see on the fruit or tree. You can skip any question you are not sure about.
+        </p>
+
+        <div class="trait-group">
+          <span class="trait-label">What color is the outside skin when ripe?</span>
+          <div class="pill-grid">
+            <button class="pill-btn" type="button" data-trait="skinColor" data-value="black"><span class="dot" style="background:#24132C;"></span>Black</button>
+            <button class="pill-btn" type="button" data-trait="skinColor" data-value="dark_purple"><span class="dot" style="background:#4B224E;"></span>Dark Purple</button>
+            <button class="pill-btn" type="button" data-trait="skinColor" data-value="brown"><span class="dot" style="background:#7A4B3A;"></span>Brown / Bronze</button>
+            <button class="pill-btn" type="button" data-trait="skinColor" data-value="green"><span class="dot" style="background:#7D9B45;"></span>Green</button>
+            <button class="pill-btn" type="button" data-trait="skinColor" data-value="yellow"><span class="dot" style="background:#D8CE55;"></span>Yellow / Gold</button>
+            <button class="pill-btn" type="button" data-trait="skinColor" data-value="striped"><span class="dot" style="background:linear-gradient(90deg,#4E7831 50%,#E3CF4B 50%);"></span>Striped</button>
+          </div>
+        </div>
+
+        <div class="trait-group">
+          <span class="trait-label">If you cut it open, what color is the inside?</span>
+          <div class="pill-grid">
+            <button class="pill-btn" type="button" data-trait="pulpColor" data-value="dark_red"><span class="dot" style="background:#8B1E2B;"></span>Deep Crimson Red</button>
+            <button class="pill-btn" type="button" data-trait="pulpColor" data-value="strawberry_red"><span class="dot" style="background:#C23442;"></span>Strawberry Red</button>
+            <button class="pill-btn" type="button" data-trait="pulpColor" data-value="pink"><span class="dot" style="background:#DE8387;"></span>Pink / Rose</button>
+            <button class="pill-btn" type="button" data-trait="pulpColor" data-value="amber"><span class="dot" style="background:#D9904C;"></span>Amber</button>
+            <button class="pill-btn" type="button" data-trait="pulpColor" data-value="honey_yellow"><span class="dot" style="background:#ECC25C;"></span>Honey Yellow / Pale</button>
+          </div>
+        </div>
+
+        <div class="trait-group">
+          <span class="trait-label">Bottom opening (eye / ostiole) and leaves:</span>
+          <div class="pill-grid">
+            <button class="pill-btn" type="button" data-trait="ostioleEye" data-value="closed">Tight / Closed Eye</button>
+            <button class="pill-btn" type="button" data-trait="ostioleEye" data-value="small">Small Eye</button>
+            <button class="pill-btn" type="button" data-trait="ostioleEye" data-value="open">Wide / Open Eye</button>
+            <button class="pill-btn" type="button" data-trait="leafLobes" data-value="3">Mostly 3-Lobed Leaves</button>
+            <button class="pill-btn" type="button" data-trait="leafLobes" data-value="5">Deep 5-Lobed Leaves</button>
+          </div>
+        </div>
+
+        <button id="btn-reset-all" class="btn btn-outline" type="button" style="min-height:46px;">
+          Start Over / Clear Selections
+        </button>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="panel" aria-labelledby="step3-title">
+        <div class="results-header">
+          <h2 id="step3-title" class="step-heading" style="margin:0;">
+            <span class="step-num">3</span> Possible Matches
+          </h2>
+        </div>
+        <div id="results-container">
+          <p class="helper-text">
+            Add a photo above or tap any helper button in Step 2 to see your top matching fig varieties.
+          </p>
+        </div>
+      </section>
+    </section>
+
+    <section id="view-browse" class="hidden">
+      <div class="panel">
+        <h2 style="margin-top:0;">Curated Fig Variety Guide</h2>
+        <label for="browse-search" class="trait-label">Search by variety name, alias, flavor, or color:</label>
+        <input id="browse-search" class="search-input" type="search" placeholder="e.g. Black Madeira, Figo Preto, honey, striped..." />
+        <div id="browse-container"></div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      FigFinder MVP · Curated local catalog · Curators can add more using <code>curation/curate.html</code>.
+    </p>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
