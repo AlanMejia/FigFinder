@@ -1,10 +1,7 @@
-import { analyzeImageOnDevice, rankVarieties, NeuralVisionEngine } from './matcher.js';
+import { analyzeImageOnDevice, rankVarieties } from './matcher.js';
 
 let catalog = [];
 let currentImageAnalysis = null;
-let currentImageSrc = null;
-let currentQueryEmbedding = null;
-let neuralEngine = new NeuralVisionEngine();
 
 const selectedTraits = {
   skinColor: null,
@@ -32,9 +29,7 @@ const el = {
   swatchCenter: document.getElementById('swatch-center'),
   resultsContainer: document.getElementById('results-container'),
   browseContainer: document.getElementById('browse-container'),
-  browseSearch: document.getElementById('browse-search'),
-  btnLoadNeural: document.getElementById('btn-load-neural'),
-  neuralStatusText: document.getElementById('neural-status-text')
+  browseSearch: document.getElementById('browse-search')
 };
 
 function renderFigIllustration(variety) {
@@ -116,9 +111,7 @@ function renderResults() {
   const ranked = rankVarieties(
     catalog,
     currentImageAnalysis,
-    selectedTraits,
-    currentQueryEmbedding,
-    neuralEngine.referenceEmbeddings
+    selectedTraits
   ).slice(0, 5);
 
   el.resultsContainer.innerHTML = ranked
@@ -198,9 +191,7 @@ function renderBrowseList(filterText = '') {
 }
 
 function handleLoadedImage(src, labelText) {
-  currentImageSrc = src;
-  currentQueryEmbedding = null;
-  el.previewImg.onload = async () => {
+  el.previewImg.onload = () => {
     currentImageAnalysis = analyzeImageOnDevice(el.previewImg);
     el.swatchOuter.style.background = currentImageAnalysis.outerHex;
     el.swatchCenter.style.background = currentImageAnalysis.centerHex;
@@ -211,13 +202,6 @@ function handleLoadedImage(src, labelText) {
     );
     el.previewBox.classList.remove('hidden');
     renderResults();
-
-    if (neuralEngine.status === 'ready') {
-      el.analysisText.textContent = 'Running on-device neural vision comparison...';
-      currentQueryEmbedding = await neuralEngine.embedImage(src);
-      el.analysisText.textContent = labelText || 'Analyzed with on-device neural model + color matching.';
-      renderResults();
-    }
   };
   el.previewImg.src = src;
 }
@@ -297,8 +281,6 @@ function bindEvents() {
 
   el.btnClearPhoto.addEventListener('click', () => {
     currentImageAnalysis = null;
-    currentImageSrc = null;
-    currentQueryEmbedding = null;
     el.cameraInput.value = '';
     el.galleryInput.value = '';
     el.previewBox.classList.add('hidden');
@@ -329,8 +311,6 @@ function bindEvents() {
 
   el.btnResetAll.addEventListener('click', () => {
     currentImageAnalysis = null;
-    currentImageSrc = null;
-    currentQueryEmbedding = null;
     el.previewBox.classList.add('hidden');
     Object.keys(selectedTraits).forEach((k) => {
       selectedTraits[k] = null;
@@ -343,29 +323,6 @@ function bindEvents() {
 
   el.browseSearch.addEventListener('input', (e) => {
     renderBrowseList(e.target.value);
-  });
-
-  el.btnLoadNeural.addEventListener('click', async () => {
-    el.btnLoadNeural.disabled = true;
-    el.neuralStatusText.textContent = 'Downloading compact DINOv2 vision model to your browser cache...';
-    const ok = await neuralEngine.init((pct) => {
-      el.neuralStatusText.textContent = `Loading on-device neural model (${pct}%)...`;
-    });
-    if (ok) {
-      el.neuralStatusText.textContent = 'Indexing reference fig photos in browser...';
-      const count = await neuralEngine.indexReferencePhotos(catalog, (done, total) => {
-        el.neuralStatusText.textContent = `Indexing reference photo ${done} of ${total} on your device...`;
-      });
-      if (currentImageSrc) {
-        currentQueryEmbedding = await neuralEngine.embedImage(currentImageSrc);
-        renderResults();
-      }
-      el.neuralStatusText.textContent = `On-device neural vision ready (${count} reference photos indexed & cached).`;
-      el.btnLoadNeural.textContent = 'Neural Model Ready';
-    } else {
-      el.neuralStatusText.textContent = 'Could not load optional CDN model (offline or blocked). Fast on-device color & trait matching remains active.';
-      el.btnLoadNeural.disabled = false;
-    }
   });
 }
 

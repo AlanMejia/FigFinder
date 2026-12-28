@@ -407,19 +407,6 @@ select:focus-visible {
   margin-bottom: 16px;
 }
 
-.ai-status-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: var(--surface-alt);
-  border: 2px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  margin-bottom: 20px;
-}
-
 .hidden {
   display: none !important;
 }

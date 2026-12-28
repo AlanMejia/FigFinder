@@ -1,13 +1,9 @@
 /**
  * On-Device Fig Matcher
  *
- * Tier 1 (Always Available, 0 KB download, 100% offline):
+ * Deterministic, offline-ready visual and trait matcher:
  *   Samples uploaded photo colors (outer/overall & center region) on an HTML5 canvas
- *   and combines visual color/stripe similarity with optional user trait selections.
- *
- * Tier 2 (Progressive Upgrade for Curated Photo Libraries):
- *   Optional Transformers.js / ONNX WebGPU-WASM vision encoder that computes neural
- *   image embeddings in-browser once real curated reference embeddings are bundled.
+ *   and combines RGB/HSL color & stripe heuristics with optional user trait selections.
  */
 
 function hexToRgb(hex) {
@@ -187,37 +183,10 @@ const PULP_LABELS = {
   clear_white: 'Pale / white'
 };
 
-export function cosineSimilarity(a, b) {
-  if (!a || !b || a.length !== b.length) return 0;
-  let dot = 0;
-  let normA = 0;
-  let normB = 0;
-  for (let i = 0; i < a.length; i++) {
-    dot += a[i] * b[i];
-    normA += a[i] * a[i];
-    normB += b[i] * b[i];
-  }
-  const denom = Math.sqrt(normA) * Math.sqrt(normB);
-  return denom > 0 ? dot / denom : 0;
-}
-
 /**
- * Score all varieties using on-device photo analysis, optional neural embeddings,
- * and optional trait filters.
+ * Score all varieties using on-device photo color analysis and optional trait filters.
  */
-export function rankVarieties(
-  varieties,
-  imageAnalysis,
-  userTraits = {},
-  neuralQueryEmbedding = null,
-  referenceEmbeddings = null
-) {
-  const hasNeural = Boolean(
-    neuralQueryEmbedding &&
-    referenceEmbeddings &&
-    referenceEmbeddings.size > 0
-  );
-
+export function rankVarieties(varieties, imageAnalysis, userTraits = {}) {
   const results = varieties.map((variety) => {
     let score = 0;
     let maxPossible = 0;
@@ -265,30 +234,9 @@ export function rankVarieties(
       }
     }
 
-    // 2. Neural vision embedding similarity (when loaded and reference photos exist)
-    let bestNeural = null;
-    if (hasNeural) {
-      maxPossible += 75;
-      const refs = referenceEmbeddings.get(variety.id) || [];
-      for (const ref of refs) {
-        const sim = cosineSimilarity(neuralQueryEmbedding, ref.vector);
-        if (!bestNeural || sim > bestNeural.sim) {
-          bestNeural = { sim, path: ref.path, angle: ref.angle };
-        }
-      }
-      if (bestNeural) {
-        // DINOv2 cosine similarity on real fig photos typically spans ~0.45–0.92
-        const normalized = Math.max(0, Math.min(1, (bestNeural.sim - 0.45) / 0.47));
-        score += normalized * 75;
-        const pct = Math.round(Math.max(0, Math.min(100, bestNeural.sim * 100)));
-        const fileName = bestNeural.path.split('/').pop();
-        reasons.push(`Neural model similarity: ${pct}% (closest ref: ${fileName})`);
-      }
-    }
-
-    // 3. On-device canvas color signature matching
+    // 2. On-device canvas color signature matching
     if (imageAnalysis) {
-      const colorWeight = hasNeural ? 20 : 45;
+      const colorWeight = 45;
       maxPossible += colorWeight;
       const skinRgb = hexToRgb(vis.skin_hex);
       const skinSecRgb = hexToRgb(vis.skin_secondary_hex || vis.skin_hex);
@@ -338,117 +286,9 @@ export function rankVarieties(
     return {
       variety,
       confidence,
-      neuralSim: bestNeural ? bestNeural.sim : null,
       reasons
     };
   });
 
   return results.sort((a, b) => b.confidence - a.confidence);
-}
-
-const REF_CACHE_KEY = 'figfinder-dinov2-ref-cache-v1';
-
-/**
- * Optional Phase 2 Neural Embedding Loader (Progressive Enhancement).
- * Loads Transformers.js in-browser only when explicitly requested by the user.
- */
-export class NeuralVisionEngine {
-  constructor() {
-    this.extractor = null;
-    this.status = 'idle'; // idle | loading | ready | error
-    this.referenceEmbeddings = new Map();
-  }
-
-  async init(onProgress) {
-    if (this.extractor) return true;
-    this.status = 'loading';
-    try {
-      const transformers = await import(
-        'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2'
-      );
-      const { pipeline } = transformers;
-      this.extractor = await pipeline(
-        'image-feature-extraction',
-        'Xenova/dinov2-small',
-        {
-          progress_callback: (info) => {
-            if (onProgress && info.progress !== undefined) {
-              onProgress(Math.round(info.progress));
-            }
-          }
-        }
-      );
-      this.status = 'ready';
-      return true;
-    } catch (err) {
-      console.warn('Neural Vision Engine unavailable (offline or blocked):', err);
-      this.status = 'error';
-      return false;
-    }
-  }
-
-  async embedImage(imageUrlOrDataUrl) {
-    if (!this.extractor || !imageUrlOrDataUrl) return null;
-    const output = await this.extractor(imageUrlOrDataUrl, { pooling: 'mean', normalize: true });
-    return Array.from(output.data);
-  }
-
-  async indexReferencePhotos(varieties, onProgress) {
-    if (!this.extractor) return 0;
-
-    let savedCache = {};
-    try {
-      savedCache = JSON.parse(localStorage.getItem(REF_CACHE_KEY) || '{}');
-    } catch {
-      savedCache = {};
-    }
-
-    const tasks = [];
-    for (const v of varieties) {
-      for (const p of (v.photos || [])) {
-        tasks.push({ varietyId: v.id, photo: p });
-      }
-    }
-
-    this.referenceEmbeddings.clear();
-    let done = 0;
-
-    for (const { varietyId, photo } of tasks) {
-      let vec = savedCache[photo.path];
-      if (!vec) {
-        try {
-          const resolvedUrl = new URL('../' + photo.path, window.location.href).href;
-          const rawVec = await this.embedImage(resolvedUrl);
-          if (rawVec) {
-            vec = rawVec.map((n) => Math.round(n * 10000) / 10000);
-            savedCache[photo.path] = vec;
-          }
-        } catch (err) {
-          console.warn(`Could not embed reference photo ${photo.path}:`, err);
-        }
-      }
-
-      if (vec) {
-        if (!this.referenceEmbeddings.has(varietyId)) {
-          this.referenceEmbeddings.set(varietyId, []);
-        }
-        this.referenceEmbeddings.get(varietyId).push({
-          path: photo.path,
-          angle: photo.angle,
-          vector: vec
-        });
-      }
-
-      done++;
-      if (onProgress) onProgress(done, tasks.length);
-    }
-
-    try {
-      localStorage.setItem(REF_CACHE_KEY, JSON.stringify(savedCache));
-    } catch {
-      // Ignore storage quota errors
-    }
-
-    return done;
-  }
 }
