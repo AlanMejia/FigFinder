@@ -69,7 +69,7 @@ function renderFigIllustration(variety) {
 
   if (hasRealPhoto) {
     const first = variety.photos[0];
-    const extraThumbs = variety.photos.slice(1, 3).map((p) => `
+    const extraThumbs = variety.photos.slice(1, 5).map((p) => `
       <img src="../${p.path}" alt="${variety.name} (${p.angle})"
            style="width:66px;height:66px;object-fit:cover;border-radius:8px;border:1px solid #D6CFC7;"
            onerror="this.style.display='none';" />
